@@ -21,13 +21,7 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Large model files
-*.safetensors
-fine_tuned_roberta/model.safetensors
-*.bin
-
-# Cache
-llm_cache.json
+# Cache (non-LFS)
 *.pickle
 
 # Test outputs
