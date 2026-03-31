@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv
+
+# Virtual Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# System
+.DS_Store
+Thumbs.db
+
+# Large model files
+*.safetensors
+fine_tuned_roberta/model.safetensors
+*.bin
+
+# Cache
+llm_cache.json
+*.pickle
+
+# Test outputs
+accuracy_report.txt
