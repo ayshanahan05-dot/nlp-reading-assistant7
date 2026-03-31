@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Helper</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&family=Fraunces:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Reading support for dyslexic learners</p>
+                <h1>Understand challenging text without losing the meaning.</h1>
+                <p class="hero-text">
+                    Paste a paragraph, then hover highlighted words to see syllables and simpler choices.
+                    Adjust the reading view so the page feels calm, spacious, and easier to track.
+                </p>
+            </div>
+            <div class="hero-card">
+                <p class="hero-card-label">How it helps</p>
+                <ul class="hero-points">
+                    <li>Highlights harder words</li>
+                    <li>Shows syllables in a popup card</li>
+                    <li>Suggests simpler alternatives</li>
+                </ul>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="panel input-panel">
+                <div class="panel-head">
+                    <h2>Step 1: Add text</h2>
+                    <p>Paste a sentence, paragraph, or short passage.</p>
+                </div>
+
+                <label class="input-label" for="sourceText">Text to support</label>
+                <textarea id="sourceText" placeholder="Example: The esoteric nature of the manuscript perplexed the students."></textarea>
+
+                <div class="actions">
+                    <button id="simplifyButton" class="primary-button" type="button">Analyze Text</button>
+                    <button id="sampleButton" class="ghost-button" type="button">Try Sample</button>
+                    <button id="clearButton" class="ghost-button" type="button">Clear</button>
+                </div>
+
+                <div class="status" id="statusMessage" aria-live="polite"></div>
+            </section>
+
+            <aside class="panel controls-panel">
+                <div class="panel-head">
+                    <h2>Reading controls</h2>
+                    <p>Change the display to match how you read best.</p>
+                </div>
+
+                <label class="control">
+                    <span>Text size</span>
+                    <input id="fontSizeControl" type="range" min="18" max="28" value="22">
+                </label>
+
+                <label class="control">
+                    <span>Line spacing</span>
+                    <input id="lineHeightControl" type="range" min="1.5" max="2.3" step="0.1" value="1.9">
+                </label>
+
+                <label class="control">
+                    <span>Letter spacing</span>
+                    <input id="letterSpacingControl" type="range" min="0" max="0.12" step="0.01" value="0.03">
+                </label>
+
+                <label class="control">
+                    <span>Color mode</span>
+                    <select id="themeControl">
+                        <option value="sun">Warm paper</option>
+                        <option value="mint">Soft mint</option>
+                        <option value="sky">Cool sky</option>
+                    </select>
+                </label>
+
+                <label class="control">
+                    <span>Reading font</span>
+                    <select id="fontFamilyControl">
+                        <option value="lexend">Lexend</option>
+                        <option value="opendyslexic">OpenDyslexic</option>
+                    </select>
+                </label>
+
+                <label class="control">
+                    <span>Speech speed</span>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <input id="speechRateControl" type="range" min="0.5" max="2.0" step="0.05" value="0.92" style="flex: 1;">
+                        <span id="speechRateValue" class="control-value">0.92x</span>
+                    </div>
+                    <div style="display: flex; gap: 0.4rem; margin-top: 0.5rem;">
+                        <button id="speedSlowBtn" class="speed-preset-btn" type="button" title="Slow (0.7x)">Slow</button>
+                        <button id="speedNormalBtn" class="speed-preset-btn" type="button" title="Normal (0.92x)">Normal</button>
+                        <button id="speedFastBtn" class="speed-preset-btn" type="button" title="Fast (1.1x)">Fast</button>
+                    </div>
+                </label>
+
+                <label class="control control-inline">
+                    <input id="readingRulerControl" type="checkbox">
+                    <span>Reading ruler</span>
+                </label>
+            </aside>
+        </main>
+
+        <section class="results-grid">
+            <article class="panel result-panel">
+                <div class="panel-head">
+                    <h2>Step 2: Read with support</h2>
+                    <p>Hover highlighted words to open a help card.</p>
+                </div>
+                <div class="result-actions">
+                    <button id="speakOriginalButton" class="ghost-button" type="button">Speak Original</button>
+                </div>
+                <div id="originalResult" class="reading-surface empty-state">
+                    Your highlighted reading view will appear here.
+                </div>
+            </article>
+
+            <article class="panel result-panel">
+                <div class="panel-head">
+                    <h2>Simplified version</h2>
+                    <p>A clearer rewrite appears here after analysis.</p>
+                </div>
+                <div class="result-actions">
+                    <button id="speakSimplifiedButton" class="ghost-button" type="button">Speak Simplified</button>
+                    <button id="stopSpeechButton" class="ghost-button" type="button">Stop Audio</button>
+                </div>
+                <div id="simplifiedResult" class="reading-surface empty-state">
+                    Your simplified text will appear here.
+                </div>
+            </article>
+        </section>
+
+        <section class="panel replacements-panel">
+            <div class="panel-head">
+                <h2>Word changes</h2>
+                <p>See which complex words were swapped for simpler ones.</p>
+            </div>
+            <div id="replacementList" class="replacement-list empty-state">
+                No word changes yet.
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

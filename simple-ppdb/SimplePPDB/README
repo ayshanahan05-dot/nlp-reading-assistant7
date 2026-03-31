@@ -1,0 +1,63 @@
+####################
+#    SimplePPDB    #
+####################
+
+This file contains SimplePPDB, a subset of the paraphrase database for simplification. 
+This data is licensed under a Creative Commons Attribution 3.0 United States License. If you use this data in your work, please cite the following.
+
+@InProceedings{pavlick-EtAl:2016:ACL,
+  author    = {Pavlick, Ellie and  Callison-Burch, Chris},
+  title     = {Simple PPDB: A Paraphrase Database for Simplification},
+  booktitle = {Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (Short Papers)},
+  month     = {August},
+  year      = {2016},
+  address   = {Berlin, Germany},
+  publisher = {Association for Computational Linguistics},
+}
+
+###################
+#   File Format   #
+###################
+
+--- SimplePPDB ---
+
+The Simplificaiton dictionary contains 5 tab-separated fields, as follows:
+
+* Paraphrase Score -- The overall quality of the output prhase as a paraphrase of the input phrase, according PPDB 2.0. 
+    Score is from 1 to 5, where higher is better. 
+* Simplification Score -- Our model's confidence that the output phrase is a simplificaiton of the input phrase. 
+    Score is from 0.5 to 1.0, where higher is better.
+* Syntactic Category -- The CCG-style syntactic category assigned to the paraphrase rule.
+* Input Phrase -- Word or phrase to be simplified.
+* Output Phrase -- Simplification of input.
+
+The phrase pairs in the data have been lemmatized using NLTK. For phrases, each word in the phrase has been independently lemmatized. You should be able to replicate the lemmatization using NLTK's default POS tagger and the WordNet Lemmatizer: http://www.nltk.org/_modules/nltk/stem/wordnet.html
+
+--- Human Labeled Data ---
+
+The human-labeled-data/ directory contains the human judgements we collected for our training data as well as for our evaluations. These are not designed as proper train/test splits, but are kept separated as they were collected/sampled for different purposes via different means. Please consult the paper for details, or email me if you have questions. 
+
+The format of these files is 5 tab-separated fields, as follows:
+
+* Majority -- The number of workers who aggreed with the majority label
+* Total -- They total number of workers who labeled the pair (usually 7, unless a pair was accidentally included twice)
+* X -- The input word or phrase
+* Y -- The out word or phrase 
+* Gold -- The phrase (x or y) that the majority of annotators chose to be the simpler one. If the majority opinion was that there is no difference, this column will be "NA"
+
+##############
+#    Tips    #
+##############
+
+Some tips and heuristics for using the data:
+
+- You will get much better results if you can restrict to part of speech. E.g. if you want paraphrases of a single noun, restrict to looking at rules with the '[NN]' tag. If you want to expand to multiword phrases, you should look at rules with the '[NP]' tag. The '[X]' tag is a catchall that can be applied to any syntactic category.
+- Each rule comes with a paraphrase quality score from 1 to 5. Our simplification model takes quality into account, but is not perfect. If you want to use thresholds to improve the quality of paraphrase rules, we have found anecdotally that a cutoff of >= 4 for phrases and >=3.5 for words gives good results.
+
+################
+#    Contact   #
+################
+
+Questions? Comments? Complaints? Suggestions? Philosophical musings? Feel free to contact me!
+
+elliepavlick@gmail.com

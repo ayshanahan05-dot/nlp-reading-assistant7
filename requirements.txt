@@ -1,0 +1,9 @@
+flask
+pyphen
+nltk
+transformers
+torch
+wordfreq
+lemminflect
+sentence-transformers
+scikit-learn
